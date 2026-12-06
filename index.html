@@ -60,7 +60,7 @@ header{min-height:0;align-items:center;font-size:13px}
 #heads{grid-template-rows:repeat(4,minmax(0,1fr));overflow:hidden}
 footer{position:relative;z-index:3;align-items:center;justify-content:center;min-height:0}
 }
-</style>
+ .tabs{display:flex;gap:3px;justify-content:center;margin:3px 0}.tabs button{flex:1;min-width:0;padding:4px 0;border:2px solid #a96579;border-radius:8px;background:#ffc6da;font-size:16px}.tabs button.active{background:#ffe27b}.head svg{pointer-events:none} @media(orientation:landscape) and (max-height:600px){.tabs button{font-size:12px;padding:1px 0}} </style>
 </head>
 <body>
 <header>
@@ -89,7 +89,7 @@ footer{position:relative;z-index:3;align-items:center;justify-content:center;min
 <path d="M73 178 Q100 206 127 178" fill="#eaf7ff"/>
 <path d="M93 194 L91 215 M107 194 L109 215" stroke="white" stroke-linecap="round"/>
 <g transform="translate(5 12) scale(1.9)">
-<path id="petHead" class="fur"/><g id="innerEars" fill="#ed92aa" stroke-width="1.5"><path d="M15 17 Q20 16 32 30 L18 40Z"/><path d="M85 17 Q80 16 68 30 L82 40Z"/></g>
+<g id="ears" fill="#aeaeae" stroke-width="2"></g><path id="petHead" class="fur"/><g id="innerEars" fill="#ed92aa" stroke-width="1.5"><path d="M15 17 Q20 16 32 30 L18 40Z"/><path d="M85 17 Q80 16 68 30 L82 40Z"/></g>
 <path d="M23 43 Q32 35 40 43 M60 43 Q68 35 77 43" fill="none" stroke-width="2.5" stroke-linecap="round"/>
 <ellipse cx="32" cy="56" rx="12" ry="14" fill="white" stroke="none"/>
 <ellipse cx="68" cy="56" rx="12" ry="14" fill="white" stroke="none"/>
@@ -109,7 +109,7 @@ footer{position:relative;z-index:3;align-items:center;justify-content:center;min
 <section class="editor">
 <input id="petName" placeholder="Dein Name" maxlength="24">
 <button class="dice" onclick="randomize()" aria-label="Zufall">⚄</button>
-<div id="heads"></div>
+<div class="tabs" id="tabs"></div><div id="heads"></div>
 <h3 id="headLabel">Kopfform</h3>
 </section>
 </main>
@@ -158,7 +158,7 @@ const paths=[
 "M25 35 L20 7 Q35 5 40 27 L50 17 L60 27 Q65 5 80 7 L75 35 Q91 59 76 87 Q50 103 24 87 Q9 59 25 35Z"
 ];
 
-let state={head:0,fur:1};
+let state={head:0,fur:1,ear:0}; let category=0;
 let history=[];
 const nameInput=document.getElementById("petName");
 const status=document.getElementById("status");
@@ -166,7 +166,7 @@ const status=document.getElementById("status");
 try{
 const saved=JSON.parse(localStorage.getItem("littlePawPet"));
 if(saved && paths[saved.head] && colors[saved.fur]){
-state={head:saved.head,fur:saved.fur};
+state={head:saved.head,fur:saved.fur,ear:saved.ear||0};
 nameInput.value=saved.name||"";
 }
 }catch(e){}
@@ -179,11 +179,11 @@ render();
 
 function render(){
 document.getElementById("petHead").setAttribute("d",paths[state.head]);
-document.getElementById("innerEars").style.display=state.head===0?"":"none";
-document.querySelectorAll(".fur").forEach(el=>el.setAttribute("fill",colors[state.fur]));
-document.getElementById("headLabel").textContent="Kopfform: "+names[state.head];
+document.getElementById("innerEars").style.display="none"; document.getElementById("ears").innerHTML=earShapes[state.ear||0];
+document.getElementById("ears").setAttribute("fill",colors[state.fur]); document.querySelectorAll(".fur").forEach(el=>el.setAttribute("fill",colors[state.fur]));
+document.getElementById("headLabel").textContent=category===0?"Kopfform: "+names[state.head]:"Ohren: "+earNames[state.ear||0];
 document.querySelectorAll(".swatch").forEach((el,i)=>el.classList.toggle("active",i===state.fur));
-document.querySelectorAll(".head").forEach((el,i)=>el.classList.toggle("active",i===state.head));
+document.querySelectorAll(".head").forEach((el,i)=>el.classList.toggle("active",i===(category===0?state.head:state.ear)));
 status.textContent="";
 }
 
@@ -196,19 +196,21 @@ b.onclick=()=>change("fur",i);
 document.getElementById("colors").appendChild(b);
 });
 
-paths.forEach((path,i)=>{
-const b=document.createElement("button");
-b.className="head";
-b.setAttribute("aria-label",names[i]);
-b.innerHTML='<svg viewBox="0 0 100 100"><path d="'+path+'" fill="#f8e9ca" stroke="#503126" stroke-width="3" stroke-linejoin="round"/></svg>';
-b.onclick=()=>change("head",i);
-document.getElementById("heads").appendChild(b);
-});
-
+const earShapes=[
+'<path d="M12 48 Q3 9 14 8 L42 36 M88 48 Q97 9 86 8 L58 36Z"/>',
+'<ellipse cx="13" cy="48" rx="13" ry="25"/><ellipse cx="87" cy="48" rx="13" ry="25"/>',
+'<ellipse cx="31" cy="18" rx="10" ry="26"/><ellipse cx="69" cy="18" rx="10" ry="26"/>',
+'<circle cx="15" cy="28" r="15"/><circle cx="85" cy="28" r="15"/>',
+'<path d="M25 35 L0 20 Q0 45 25 49 M75 35 L100 20 Q100 45 75 49Z"/>',
+''
+];
+const earNames=["Spitz","Hängend","Lang","Rund","Seitlich","Keine"];
+function showCategory(c){category=c;document.querySelectorAll("#tabs button").forEach((b,i)=>b.classList.toggle("active",i===c));const grid=document.getElementById("heads");grid.innerHTML="";const options=c===0?paths:earShapes;options.forEach((p,i)=>{const b=document.createElement("button");b.className="head";b.setAttribute("aria-label",(c===0?names:earNames)[i]);b.innerHTML='<svg viewBox="-5 -10 110 115" fill="#f8e9ca" stroke="#503126" stroke-width="3">'+(c===0?'<path d="'+p+'"/>':p||'<path d="M25 25 L75 75 M75 25 L25 75" fill="none"/>')+'</svg>';b.onclick=()=>change(c===0?"head":"ear",i);grid.appendChild(b)});render();}
+["Kopf","Ohren"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>showCategory(i);document.getElementById("tabs").appendChild(b)});
 function randomize(){
 history.push({...state});
 state.head=Math.floor(Math.random()*16);
-state.fur=Math.floor(Math.random()*35);
+state.fur=Math.floor(Math.random()*35);state.ear=Math.floor(Math.random()*earShapes.length);
 render();
 }
 
@@ -222,7 +224,7 @@ render();
 function resetPet(){
 if(confirm("Charakter zurücksetzen?")){
 history.push({...state});
-state={head:0,fur:1};
+state={head:0,fur:1,ear:0};
 render();
 }
 }
@@ -241,7 +243,7 @@ status.textContent="Speichern ist in diesem Browser nicht verfügbar.";
 }
 }
 
-render();
+showCategory(0);
 </script>
 </body>
 </html>
