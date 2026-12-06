@@ -39,6 +39,16 @@ footer{display:flex;justify-content:center;gap:12px;padding:12px;background:#f6c
 #heads{gap:7px}
 .head{max-height:90px}
 }
+
+#salon{position:relative;isolation:isolate;background:linear-gradient(0deg,#e9a5b6 0 23%,transparent 23%),repeating-linear-gradient(90deg,#fbd0df 0 30px,#f8c0d3 30px 60px)}
+.preview{isolation:isolate}.preview svg{z-index:1;max-height:70vh;filter:drop-shadow(0 3px 1px #a76b7540)}
+.dryer{position:absolute;top:3%;left:18%;width:65%;height:31%;border-radius:55% 55% 38% 38%;background:radial-gradient(ellipse at 30% 20%,#fff5ed 0 7%,transparent 8%),linear-gradient(125deg,#f8c6b5,#bd8075);border:4px solid #a66c65;transform:rotate(15deg);z-index:0}
+.dryer:after{content:"";position:absolute;bottom:-4%;left:-3%;width:106%;height:32%;border-radius:50%;background:#c88e83;border:9px solid #e8e4df;box-sizing:border-box}
+.dryer:before{content:"";position:absolute;top:85%;left:48%;height:170%;width:12%;background:#b88c9a;border-radius:8px;transform:rotate(-15deg)}
+.palette{box-shadow:0 4px 0 #6b3b2b;background:linear-gradient(110deg,#a86648,#82432e)}
+.editor{box-shadow:inset 0 0 0 3px #ffd1de,0 3px 0 #a96778;background:linear-gradient(135deg,#fff5ef,#ffe1e9)}
+.head{box-shadow:0 2px 0 #d9a0a9}.head.active{box-shadow:0 0 0 2px #ffe071}
+@media(orientation:landscape) and (max-height:600px){header{padding:5px 12px}#salon{height:calc(100dvh - 83px);min-height:0;grid-template-columns:24% 30% 46%}.palette{max-width:180px;width:95%;justify-self:center;margin:3px;padding:5px}.palette p{margin:2px}.palette h3{font-size:14px}.swatch{max-height:calc((100dvh - 155px)/7)}.editor{display:flex;flex-direction:column;min-height:0;padding:5px;margin:3px}#heads{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:3px}.head{aspect-ratio:auto;min-height:0;padding:1px}.head svg{display:block}.editor h3{margin:3px;font-size:12px}.dice{margin:3px auto;font-size:18px}input{padding:3px}footer{padding:3px}.action{width:34px;height:34px;font-size:19px}#status{position:fixed;bottom:5px;right:5px;font-size:11px;pointer-events:none}.preview svg{max-height:100%}}
 </style>
 </head>
 <body>
@@ -55,10 +65,10 @@ footer{display:flex;justify-content:center;gap:12px;padding:12px;background:#f6c
 <div id="colors"></div>
 </section>
 
-<section class="preview">
+<section class="preview"><div class="dryer" aria-hidden="true"></div>
 <svg viewBox="0 0 200 300">
 <ellipse cx="100" cy="278" rx="65" ry="12" fill="#c68e9e"/>
-<g stroke="#503126" stroke-width="4" stroke-linejoin="round">
+<g stroke="#503126" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cx="75" cy="266" rx="22" ry="12" class="fur"/>
 <ellipse cx="125" cy="266" rx="22" ry="12" class="fur"/>
 <path d="M58 226 L58 261 L93 261 L100 237 L107 261 L142 261 L142 226Z" fill="#2588cf"/>
@@ -68,7 +78,7 @@ footer{display:flex;justify-content:center;gap:12px;padding:12px;background:#f6c
 <path d="M73 178 Q100 206 127 178" fill="#eaf7ff"/>
 <path d="M93 194 L91 215 M107 194 L109 215" stroke="white" stroke-linecap="round"/>
 <g transform="translate(5 12) scale(1.9)">
-<path id="petHead" class="fur"/>
+<path id="petHead" class="fur"/><g id="innerEars" fill="#ed92aa" stroke-width="1.5"><path d="M15 17 Q20 16 32 30 L18 40Z"/><path d="M85 17 Q80 16 68 30 L82 40Z"/></g>
 <path d="M23 43 Q32 35 40 43 M60 43 Q68 35 77 43" fill="none" stroke-width="2.5" stroke-linecap="round"/>
 <ellipse cx="32" cy="56" rx="12" ry="14" fill="white" stroke="none"/>
 <ellipse cx="68" cy="56" rx="12" ry="14" fill="white" stroke="none"/>
@@ -79,7 +89,7 @@ footer{display:flex;justify-content:center;gap:12px;padding:12px;background:#f6c
 <circle cx="30" cy="51" r="4" fill="white" stroke="none"/>
 <circle cx="64" cy="51" r="4" fill="white" stroke="none"/>
 <path d="M44 69 Q50 64 56 69 L50 74Z" fill="#ff779b" stroke-width="1.5"/>
-<path d="M42 77 Q50 85 58 77 Q50 97 42 77Z" fill="#f66b9c" stroke-width="2"/>
+<path d="M39 76 Q44 83 50 76 Q56 83 61 76 M44 81 Q50 85 56 81 Q50 94 44 81Z" fill="#f66b9c" stroke-width="1.6" stroke-linecap="round"/>
 </g>
 </g>
 </svg>
@@ -158,6 +168,7 @@ render();
 
 function render(){
 document.getElementById("petHead").setAttribute("d",paths[state.head]);
+document.getElementById("innerEars").style.display=state.head===0?"":"none";
 document.querySelectorAll(".fur").forEach(el=>el.setAttribute("fill",colors[state.fur]));
 document.getElementById("headLabel").textContent="Kopfform: "+names[state.head];
 document.querySelectorAll(".swatch").forEach((el,i)=>el.classList.toggle("active",i===state.fur));
