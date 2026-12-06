@@ -98,12 +98,12 @@ footer{padding:3px;align-items:center}
 <g stroke="#503126" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cx="75" cy="266" rx="22" ry="12" class="fur"/>
 <ellipse cx="125" cy="266" rx="22" ry="12" class="fur"/>
-<path d="M58 226 L58 261 L93 261 L100 237 L107 261 L142 261 L142 226Z" fill="#2588cf"/>
+<path d="M58 226 Q54 244 59 258 Q75 266 92 258 L100 241 L108 258 Q125 266 141 258 Q146 244 142 226Z" fill="#2588cf"/>
 <ellipse cx="48" cy="218" rx="15" ry="17" class="fur"/>
 <ellipse cx="152" cy="218" rx="15" ry="17" class="fur"/>
-<path id="hoodie" d="M68 174 Q42 180 33 210 L56 222 L64 207 L59 238 Q100 250 141 238 L136 207 L144 222 L167 210 Q158 180 132 174Z" fill="#45b9f4"/>
+<path id="hoodie" d="M68 174 Q43 176 34 202 Q30 211 40 216 L53 222 Q59 223 63 209 L59 232 Q57 241 67 243 Q100 251 133 243 Q143 241 141 232 L137 209 Q141 223 147 222 L160 216 Q170 211 166 202 Q157 176 132 174Z" fill="#45b9f4"/>
 <path d="M73 178 Q100 206 127 178" fill="#eaf7ff"/>
-<path d="M93 194 L91 215 M107 194 L109 215" stroke="white" stroke-linecap="round"/>
+<path d="M93 194 Q94 205 91 215 M107 194 Q106 205 109 215" stroke="#fff4e5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M83 223 Q100 226 117 223 L121 235 Q100 241 79 235Z" fill="none" stroke="#503126" stroke-opacity=".45" stroke-width="1.7"/>
 <g transform="translate(5 12) scale(1.9)">
 <g id="ears" fill="#aeaeae" stroke-width="2"></g><path id="petHead" class="fur"/><g id="innerEars" fill="#ed92aa" stroke-width="1.5"><path d="M15 17 Q20 16 32 30 L18 40Z"/><path d="M85 17 Q80 16 68 30 L82 40Z"/></g>
 <g id="brows"></g>
@@ -156,7 +156,7 @@ const names=[
 ];
 
 const paths=[
-"M12 47 L10 12 Q14 7 37 28 Q50 22 63 28 L90 12 L88 47 L97 60 L89 66 L95 75 Q50 99 5 75 L11 66 L3 60Z",
+"M13 44 Q7 27 9 13 Q10 6 17 10 Q29 15 37 28 Q50 23 63 28 Q71 15 83 10 Q90 6 91 13 Q93 27 87 44 Q101 56 94 64 Q100 73 86 79 Q75 92 50 93 Q25 92 14 79 Q0 73 6 64 Q-1 56 13 44Z",
 "M25 30 Q4 22 4 58 Q4 78 22 71 Q50 98 78 71 Q96 78 96 58 Q96 22 75 30 Q50 16 25 30Z",
 "M28 42 Q9 0 29 4 Q43 3 44 37 L56 37 Q57 3 71 4 Q91 0 72 42 Q96 64 77 80 Q50 99 23 80 Q4 64 28 42Z",
 "M24 39 C-5 35 3 0 28 10 Q44 12 42 32 L58 32 Q56 12 72 10 C97 0 105 35 76 39 Q101 91 50 91 Q-1 91 24 39Z",
@@ -166,7 +166,7 @@ const paths=[
 "M50 18 Q75 18 94 53 Q104 94 50 94 Q-4 94 6 53 Q25 18 50 18Z",
 "M33 31 Q20 10 38 14 Q49 0 58 16 Q74 15 67 31 Q94 53 82 82 Q50 99 18 82 Q6 53 33 31Z",
 "M35 32 Q20 16 38 18 Q36 1 50 11 Q64 1 62 18 Q80 16 65 32 Q95 46 89 82 Q50 99 11 82 Q5 46 35 32Z",
-"M14 9 L38 29 Q50 24 62 29 L86 9 L81 45 L96 59 L85 62 L91 72 L50 96 L9 72 L15 62 L4 59 L19 45Z",
+"M14 12 Q12 4 20 9 L38 29 Q50 24 62 29 L80 9 Q88 4 86 12 L81 45 Q98 53 94 59 Q90 63 85 62 Q95 70 86 75 Q70 90 50 96 Q30 90 14 75 Q5 70 15 62 Q10 63 6 59 Q2 53 19 45Z",
 "M22 35 C-2 33 1 5 23 8 Q39 8 38 28 L62 28 Q61 8 77 8 C99 5 102 33 78 35 Q102 94 50 94 Q-2 94 22 35Z",
 "M23 30 Q1 12 5 39 Q8 57 23 48 Q8 94 50 94 Q92 94 77 48 Q92 57 95 39 Q99 12 77 30 Q50 18 23 30Z",
 "M20 30 Q9 10 30 12 Q40 -2 50 9 Q60 -2 70 12 Q91 10 80 30 Q103 35 91 52 Q105 69 85 76 Q80 94 60 87 Q50 99 40 87 Q20 94 15 76 Q-5 69 9 52 Q-3 35 20 30Z",
@@ -195,7 +195,7 @@ render();
 
 function render(){
 const customHorn=!!(state.extra&15);const hornless={5:"M25 36L9 28Q8 43 29 49Q30 24 50 28Q70 24 71 49Q92 43 91 28L75 36Q88 70 60 81L50 94L40 81Q12 70 25 36Z",6:"M24 35Q35 23 50 26Q65 23 76 35Q98 27 96 43L80 54Q92 94 50 94Q8 94 20 54L4 43Q2 27 24 35Z"};document.getElementById("petHead").setAttribute("d",customHorn&&hornless[state.head]?hornless[state.head]:paths[state.head]);
-document.getElementById("innerEars").style.display="none"; document.getElementById("ears").innerHTML="";
+document.getElementById("innerEars").style.display=state.head===0?"":"none"; document.getElementById("ears").innerHTML="";
 document.getElementById("ears").setAttribute("fill",colors[state.fur]); document.querySelectorAll(".fur").forEach(el=>el.setAttribute("fill",colors[state.fur]));
 document.getElementById("brows").innerHTML=browArt(50-faceAnchors[state.head][0],faceAnchors[state.head][1]-16,state.brow,browColors[state.browColor])+browArt(50+faceAnchors[state.head][0],faceAnchors[state.head][1]-16,state.brow,browColors[state.browColor],true);const [dx,ey,k,w,my]=faceAnchors[state.head];document.getElementById("eyeGroup").innerHTML=[50-dx,50+dx].map(x=>'<g transform="translate('+x+' '+ey+') scale('+k+')">'+eyeArt(0,0,state.eye,state.pupil,irisColors[state.iris])+'</g>').join("");document.getElementById("headLabel").textContent=labels[category]+": "+options[category][state[keys[category]]];
 document.querySelectorAll(".swatch").forEach((el,i)=>el.classList.toggle("active",i===state.fur));
