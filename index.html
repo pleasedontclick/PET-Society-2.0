@@ -77,7 +77,17 @@ footer{padding:3px;align-items:center}
 .tabs button{overflow-wrap:anywhere;line-height:1.05}.tabs{flex-wrap:wrap}@media(orientation:landscape){.tabs{flex-wrap:nowrap}.tabs button{font-size:10px;min-height:0}} .tabs button{display:flex;align-items:center;justify-content:center;padding:2px;background:linear-gradient(#fff7ef,#ffc9db);border:2px solid #63392c;border-radius:10px}.tabs button svg{width:100%;height:100%;max-width:38px;max-height:38px;pointer-events:none}.tabs button.active{background:#ff91ba;box-shadow:inset 0 0 0 2px #fff0f5}.tabs button:focus-visible{outline:2px solid #ffca00}@media(orientation:landscape){.tabs{width:38px;gap:3px}.tabs button{flex:1;min-height:0;overflow:hidden}.editor{padding-left:5px;padding-right:46px}.tabs{left:auto;right:2px}}@media(orientation:portrait){.tabs button{min-height:40px}} #subtabs{display:flex;gap:4px;justify-content:center}#subtabs:empty{display:none}#subtabs button{border:2px solid #a96579;border-radius:7px;background:#ffe4ec;font-size:12px;padding:2px 6px}#subtabs button.active{background:#ffe27b} 
 @media (orientation:landscape){.editor{padding-left:46px!important;padding-right:5px!important}.editor .tabs,#tabs{left:2px!important;right:auto!important}}
 #colors[data-palette="iris"] .swatch{max-height:calc((100dvh - 165px)/5);width:100%;aspect-ratio:1.35}
-#heads.nose-layout{grid-template-rows:repeat(5,minmax(0,1fr));overflow:auto}#heads.eye-layout{display:flex;flex-direction:column;gap:3px;overflow:auto;min-height:0}.eye-section{display:flex;flex-direction:column;min-height:0;gap:2px}.eye-section:first-child{flex:3}.eye-section:not(:first-child){flex:1.15}.eye-section strong{align-self:flex-start;background:#805036;color:white;border-radius:8px;padding:1px 7px;font-size:clamp(9px,2.6vh,13px)}.eye-tiles{display:grid;gap:3px;flex:1;min-height:0}.eye-tile{background:#fff5ee;border:2px solid #e77fa7;border-radius:9px;min-width:0;min-height:0;padding:0;display:flex;align-items:center;justify-content:center}.eye-tile.active{border-color:#ffc400;background:#fff3b7}.eye-tile svg{width:100%;height:100%;max-height:46px;display:block}@media(orientation:portrait){#heads.eye-layout{min-height:240px}} #petIdle{transform-origin:100px 278px}</style>
+#heads.nose-layout{grid-template-rows:repeat(5,minmax(0,1fr));overflow:auto}#heads.eye-layout{display:flex;flex-direction:column;gap:3px;overflow:auto;min-height:0}.eye-section{display:flex;flex-direction:column;min-height:0;gap:2px}.eye-section:first-child{flex:3}.eye-section:not(:first-child){flex:1.15}.eye-section strong{align-self:flex-start;background:#805036;color:white;border-radius:8px;padding:1px 7px;font-size:clamp(9px,2.6vh,13px)}.eye-tiles{display:grid;gap:3px;flex:1;min-height:0}.eye-tile{background:#fff5ee;border:2px solid #e77fa7;border-radius:9px;min-width:0;min-height:0;padding:0;display:flex;align-items:center;justify-content:center}.eye-tile.active{border-color:#ffc400;background:#fff3b7}.eye-tile svg{width:100%;height:100%;max-height:46px;display:block}@media(orientation:portrait){#heads.eye-layout{min-height:240px}} #petIdle{transform-origin:100px 278px}/* Soft monochrome salon */
+body{background:#e5e2dd;color:#494644}button{color:#494644}header,footer{background:#f7f5ef;border-color:#aaa49d}header{border-bottom:2px solid #b6b2ae}footer{border-top:2px solid #b6b2ae}
+#salon{background:radial-gradient(ellipse at 38% 30%,#fffdf7bb,transparent 58%),linear-gradient(0deg,#c7c3be 0 22%,#96928d 22% 23%,transparent 23%),repeating-linear-gradient(90deg,#f3f1ed 0 32px,#e8e5e0 32px 64px)}
+.palette{background:#66625f;border-color:#494644;box-shadow:0 3px #aaa49d;color:#fffdf7}.swatch{border-color:#494644}
+.editor{background:#f7f5ef;border-color:#777470;box-shadow:inset 0 0 0 2px #fff,0 3px #b6b2ae}
+input{background:#fffdfa;border-color:#aaa49d;color:#494644}.dice{background:#e3dfda;border-color:#777470}.action{border-color:#777470}
+.head,.eye-tile{background:#fffdfa;border-color:#d6a5b8;box-shadow:0 1px #dedbd6}.head.active,.eye-tile.active{background:#fff4c4;border-color:#e4b83e;box-shadow:none}
+.tabs button{background:#e5e2dd;border-color:#777470;box-shadow:0 1px #b6b2ae}.tabs button.active{background:#f3d9e3;box-shadow:inset 0 0 0 2px #fffdfa}.eye-section strong{background:#777470}
+.dryer{background:linear-gradient(125deg,#f2efeb,#b6b2ae);border-color:#777470;opacity:.85}.dryer:after{background:#777470;border-color:#dedbd6}.dryer:before{background:#aaa6a0}
+.preview svg{filter:drop-shadow(0 2px 1px #77747030)}.preview:before{content:"";position:absolute;inset:10% 3% 6%;background:radial-gradient(ellipse,#fffdf7a0,transparent 72%);pointer-events:none}
+</style>
 </head>
 <body>
 <header>
@@ -95,7 +105,7 @@ footer{padding:3px;align-items:center}
 
 <section class="preview"><div class="dryer" aria-hidden="true"></div>
 <svg viewBox="0 0 200 300" id="petPreview">
-<ellipse cx="100" cy="278" rx="65" ry="12" fill="#c68e9e"/>
+<ellipse cx="100" cy="278" rx="65" ry="12" fill="#a6a29d"/>
 <g id="petIdle" stroke="#503126" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cx="75" cy="266" rx="22" ry="12" class="fur"/>
 <ellipse cx="125" cy="266" rx="22" ry="12" class="fur"/>
