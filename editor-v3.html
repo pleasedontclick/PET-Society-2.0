@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Paw World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5b9cf;font-family:"Trebuchet MS",sans-serif;color:#593326}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation;color:#593326;font-weight:bold}
+header{display:flex;justify-content:space-between;padding:12px;background:#ffe0e8;font-weight:bold}
+#salon{display:grid;grid-template-columns:24% 30% 46%;min-height:75vh;background:repeating-linear-gradient(90deg,#fbd0df 0 30px,#f8c0d3 30px 60px)}
+.palette{background:#94583e;border:4px solid #583225;border-radius:20px;padding:8px;margin:8px;color:white;align-self:center}
+.palette h3{text-align:center;margin:5px}
+#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.swatch{aspect-ratio:1;border:2px solid #583225;border-radius:7px;min-width:0;padding:0}
+.swatch.active{outline:3px solid #ffdb00}
+.preview{display:flex;align-items:center;justify-content:center;position:relative}
+.preview svg{width:100%;overflow:visible}
+.editor{background:#fff0e8;border:4px solid #9a5c43;border-radius:22px;padding:10px;margin:5px}
+input{width:100%;border:3px solid #593326;border-radius:10px;padding:8px;text-align:center;background:white;font-size:16px}
+input::placeholder{font-style:italic;color:#999}
+.dice{display:block;margin:8px auto;background:#ff92b7;border:3px solid #66362c;border-radius:10px;font-size:24px}
+#heads{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.head{background:#fffaf0;border:3px solid #ed83ae;border-radius:12px;padding:3px;aspect-ratio:1;min-width:0}
+.head.active{border-color:#ffc400;background:#fff2b0}
+.head svg{width:100%;height:100%}
+h3{text-align:center}
+footer{display:flex;justify-content:center;gap:12px;padding:12px;background:#f6c3d4}
+.action{border:3px solid #593326;border-radius:50%;width:48px;height:48px;font-size:25px;background:white}
+#status{text-align:center;font-weight:bold;padding:6px}
+@media(max-width:600px) and (orientation:portrait){
+#salon{grid-template-columns:38% 62%}
+.palette{grid-column:1;grid-row:1}
+.preview{grid-column:2;grid-row:1}
+.editor{grid-column:1/3}
+#heads{gap:7px}
+.head{max-height:90px}
+}
+
+#salon{position:relative;isolation:isolate;background:linear-gradient(0deg,#e9a5b6 0 23%,transparent 23%),repeating-linear-gradient(90deg,#fbd0df 0 30px,#f8c0d3 30px 60px)}
+.preview{isolation:isolate}.preview svg{z-index:1;max-height:70vh;filter:drop-shadow(0 3px 1px #a76b7540)}
+.dryer{position:absolute;top:3%;left:18%;width:65%;height:31%;border-radius:55% 55% 38% 38%;background:radial-gradient(ellipse at 30% 20%,#fff5ed 0 7%,transparent 8%),linear-gradient(125deg,#f8c6b5,#bd8075);border:4px solid #a66c65;transform:rotate(15deg);z-index:0}
+.dryer:after{content:"";position:absolute;bottom:-4%;left:-3%;width:106%;height:32%;border-radius:50%;background:#c88e83;border:9px solid #e8e4df;box-sizing:border-box}
+.dryer:before{content:"";position:absolute;top:85%;left:48%;height:170%;width:12%;background:#b88c9a;border-radius:8px;transform:rotate(-15deg)}
+.palette{box-shadow:0 4px 0 #6b3b2b;background:linear-gradient(110deg,#a86648,#82432e)}
+.editor{box-shadow:inset 0 0 0 3px #ffd1de,0 3px 0 #a96778;background:linear-gradient(135deg,#fff5ef,#ffe1e9)}
+.head{box-shadow:0 2px 0 #d9a0a9}.head.active{box-shadow:0 0 0 2px #ffe071}
+@media(orientation:landscape) and (max-height:600px){header{padding:5px 12px}#salon{height:calc(100dvh - 83px);min-height:0;grid-template-columns:24% 30% 46%}.palette{max-width:180px;width:95%;justify-self:center;margin:3px;padding:5px}.palette p{margin:2px}.palette h3{font-size:14px}.swatch{max-height:calc((100dvh - 155px)/7)}.editor{display:flex;flex-direction:column;min-height:0;padding:5px;margin:3px}#heads{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:3px}.head{aspect-ratio:auto;min-height:0;padding:1px}.head svg{display:block}.editor h3{margin:3px;font-size:12px}.dice{margin:3px auto;font-size:18px}input{padding:3px}footer{padding:3px}.action{width:34px;height:34px;font-size:19px}#status{position:fixed;bottom:5px;right:5px;font-size:11px;pointer-events:none}.preview svg{max-height:100%}}
+@media(orientation:landscape) and (max-height:600px){
+body{height:100dvh;display:grid;grid-template-rows:30px minmax(0,1fr) 40px;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{min-height:0;align-items:center;font-size:13px}
+#salon{height:auto;min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:24% 30% 46%;overflow:hidden}
+.preview{min-height:0;min-width:0}.preview svg{height:92%;width:92%;max-height:92%}
+.palette{min-height:0;max-height:98%;width:85%;max-width:155px;overflow:auto}
+#colors{gap:3px}.swatch{max-height:calc((100dvh - 165px)/7)}
+.editor{min-height:0;overflow:hidden}.editor input{flex-shrink:0}.dice{flex-shrink:0}
+#heads{grid-template-rows:repeat(4,minmax(0,1fr));overflow:hidden}
+footer{position:relative;z-index:3;align-items:center;justify-content:center;min-height:0}
+}
+ .tabs{display:flex;gap:3px;justify-content:center;margin:3px 0}.tabs button{flex:1;min-width:0;padding:4px 0;border:2px solid #a96579;border-radius:8px;background:#ffc6da;font-size:16px}.tabs button.active{background:#ffe27b}.head svg{pointer-events:none} @media(orientation:landscape) and (max-height:600px){.tabs button{font-size:12px;padding:1px 0}}  
+@media(orientation:landscape){
+body{height:100dvh;overflow:hidden;display:grid;grid-template-rows:32px minmax(0,1fr) 42px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#salon{height:auto;min-height:0;grid-template-columns:24% 29% 47%;background:radial-gradient(ellipse at 30% 10%,#fff0e9aa,transparent 65%),linear-gradient(0deg,#edafbd 0 23%,transparent 23%),repeating-linear-gradient(90deg,#fbd0df 0 30px,#f8c0d3 30px 60px)}
+.editor{position:relative;padding-left:44px;min-height:0;display:flex;flex-direction:column}
+.tabs{position:absolute;left:2px;top:5px;bottom:5px;width:36px;flex-direction:column}
+.tabs button{font-size:11px;background:linear-gradient(#fff5ef,#f7b6cc);border:2px solid #63392c;box-shadow:0 2px #a96375}
+.tabs button.active{background:#ff91ba}
+#heads{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+.head{aspect-ratio:auto;min-height:0;background:linear-gradient(#fff9f3,#ffe4e9)}
+.preview svg{height:96%;width:96%;max-height:96%}
+footer{padding:3px;align-items:center}
+}
+.palette{border-radius:16px}.swatch{box-shadow:inset 0 2px 2px #ffffff55}
+</style>
+</head>
+<body>
+<header>
+<span>⭐ 688</span>
+<span>Little Paw World</span>
+<span>🐾 0</span>
+</header>
+
+<main id="salon">
+<section class="palette">
+<h3>Fellfarbe</h3>
+<p style="text-align:center">Basis</p>
+<div id="colors"></div>
+</section>
+
+<section class="preview"><div class="dryer" aria-hidden="true"></div>
+<svg viewBox="0 0 200 300">
+<ellipse cx="100" cy="278" rx="65" ry="12" fill="#c68e9e"/>
+<g stroke="#503126" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="75" cy="266" rx="22" ry="12" class="fur"/>
+<ellipse cx="125" cy="266" rx="22" ry="12" class="fur"/>
+<path d="M58 226 L58 261 L93 261 L100 237 L107 261 L142 261 L142 226Z" fill="#2588cf"/>
+<ellipse cx="48" cy="218" rx="15" ry="17" class="fur"/>
+<ellipse cx="152" cy="218" rx="15" ry="17" class="fur"/>
+<path d="M68 174 Q42 180 33 210 L56 222 L64 207 L59 238 Q100 250 141 238 L136 207 L144 222 L167 210 Q158 180 132 174Z" fill="#45b9f4"/>
+<path d="M73 178 Q100 206 127 178" fill="#eaf7ff"/>
+<path d="M93 194 L91 215 M107 194 L109 215" stroke="white" stroke-linecap="round"/>
+<g transform="translate(5 12) scale(1.9)">
+<g id="ears" fill="#aeaeae" stroke-width="2"></g><path id="petHead" class="fur"/><g id="innerEars" fill="#ed92aa" stroke-width="1.5"><path d="M15 17 Q20 16 32 30 L18 40Z"/><path d="M85 17 Q80 16 68 30 L82 40Z"/></g>
+<path d="M23 43 Q32 35 40 43 M60 43 Q68 35 77 43" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+<g id="eyeGroup"><ellipse cx="32" cy="56" rx="12" ry="14" fill="white" stroke="none"/>
+<ellipse cx="68" cy="56" rx="12" ry="14" fill="white" stroke="none"/>
+<ellipse cx="33" cy="56" rx="10" ry="12" fill="#17121d" stroke="none"/>
+<ellipse cx="67" cy="56" rx="10" ry="12" fill="#17121d" stroke="none"/>
+<ellipse cx="33" cy="63" rx="7" ry="4" fill="#a16ae5" stroke="none"/>
+<ellipse cx="67" cy="63" rx="7" ry="4" fill="#a16ae5" stroke="none"/>
+<circle cx="30" cy="51" r="4" fill="white" stroke="none"/>
+<circle cx="64" cy="51" r="4" fill="white" stroke="none"/>
+</g><path d="M44 69 Q50 64 56 69 L50 74Z" fill="#ff779b" stroke-width="1.5"/>
+<path d="M39 76 Q44 83 50 76 Q56 83 61 76 M44 81 Q50 85 56 81 Q50 94 44 81Z" fill="#f66b9c" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
+</section>
+
+<section class="editor">
+<input id="petName" placeholder="Dein Name" maxlength="24">
+<button class="dice" onclick="randomize()" aria-label="Zufall">⚄</button>
+<div class="tabs" id="tabs"></div><div id="heads"></div>
+<h3 id="headLabel">Kopfform</h3>
+</section>
+</main>
+
+<footer>
+<button class="action" style="background:#ff8c91" onclick="resetPet()" aria-label="Zurücksetzen">✕</button>
+<button class="action" style="background:#92d5ff" onclick="undo()" aria-label="Rückgängig">↶</button>
+<button class="action" style="background:#8eea91" onclick="savePet()" aria-label="Speichern">✓</button>
+</footer>
+<div id="status"></div>
+
+<script>
+const colors=[
+"#f4f2e7","#aeaeae","#756658","#414141","#080808",
+"#e6d2ad","#f5ba62","#c49a70","#cb8b46","#694631",
+"#ffeb00","#ffce32","#f08d13","#e84c3e","#b64e2a",
+"#ffdfed","#eeabc5","#efa0d7","#ff9871","#ee6998",
+"#b99af4","#aa6bca","#6b5ba3","#632c8c","#3e5988",
+"#afe1e4","#4bcbd6","#00b1dc","#2fa6c9","#417ce5",
+"#cde388","#ace16a","#a8d119","#7bd9a3","#08c52b"
+];
+
+const names=[
+"Katze","Hund","Hase","Maus",
+"Frosch","Ziege","Kuh","Gecko",
+"Gans","Küken","Fuchs","Bär",
+"Schwein","Schaf","Axolotl","Pferd"
+];
+
+const paths=[
+"M12 47 L10 12 Q14 7 37 28 Q50 22 63 28 L90 12 L88 47 L97 60 L89 66 L95 75 Q50 99 5 75 L11 66 L3 60Z",
+"M25 30 Q4 22 4 58 Q4 78 22 71 Q50 98 78 71 Q96 78 96 58 Q96 22 75 30 Q50 16 25 30Z",
+"M28 42 Q9 0 29 4 Q43 3 44 37 L56 37 Q57 3 71 4 Q91 0 72 42 Q96 64 77 80 Q50 99 23 80 Q4 64 28 42Z",
+"M24 39 C-5 35 3 0 28 10 Q44 12 42 32 L58 32 Q56 12 72 10 C97 0 105 35 76 39 Q101 91 50 91 Q-1 91 24 39Z",
+"M15 45 Q0 16 24 13 Q40 12 41 34 L59 34 Q60 12 76 13 Q100 16 85 45 Q105 92 50 92 Q-5 92 15 45Z",
+"M25 36 L9 28 Q8 43 29 49 L31 19 Q33 0 43 8 L46 28 L54 28 L57 8 Q67 0 69 19 L71 49 Q92 43 91 28 L75 36 Q88 70 60 81 L50 94 L40 81 Q12 70 25 36Z",
+"M24 35 Q12 12 24 8 L35 29 L65 29 L76 8 Q88 12 76 35 Q98 27 96 43 L80 54 Q92 94 50 94 Q8 94 20 54 L4 43 Q2 27 24 35Z",
+"M50 18 Q75 18 94 53 Q104 94 50 94 Q-4 94 6 53 Q25 18 50 18Z",
+"M33 31 Q20 10 38 14 Q49 0 58 16 Q74 15 67 31 Q94 53 82 82 Q50 99 18 82 Q6 53 33 31Z",
+"M35 32 Q20 16 38 18 Q36 1 50 11 Q64 1 62 18 Q80 16 65 32 Q95 46 89 82 Q50 99 11 82 Q5 46 35 32Z",
+"M14 9 L38 29 Q50 24 62 29 L86 9 L81 45 L96 59 L85 62 L91 72 L50 96 L9 72 L15 62 L4 59 L19 45Z",
+"M22 35 C-2 33 1 5 23 8 Q39 8 38 28 L62 28 Q61 8 77 8 C99 5 102 33 78 35 Q102 94 50 94 Q-2 94 22 35Z",
+"M23 30 Q1 12 5 39 Q8 57 23 48 Q8 94 50 94 Q92 94 77 48 Q92 57 95 39 Q99 12 77 30 Q50 18 23 30Z",
+"M20 30 Q9 10 30 12 Q40 -2 50 9 Q60 -2 70 12 Q91 10 80 30 Q103 35 91 52 Q105 69 85 76 Q80 94 60 87 Q50 99 40 87 Q20 94 15 76 Q-5 69 9 52 Q-3 35 20 30Z",
+"M25 39 L8 13 Q0 7 3 25 L15 46 L2 39 Q-4 49 15 57 L2 66 Q0 78 23 70 Q50 105 77 70 Q100 78 98 66 L85 57 Q104 49 98 39 L85 46 L97 25 Q100 7 92 13 L75 39 Q50 24 25 39Z",
+"M25 35 L20 7 Q35 5 40 27 L50 17 L60 27 Q65 5 80 7 L75 35 Q91 59 76 87 Q50 103 24 87 Q9 59 25 35Z"
+];
+
+let state={head:0,fur:1,ear:0,eye:0,pupil:0,iris:0}; let category=0;
+let history=[];
+const nameInput=document.getElementById("petName");
+const status=document.getElementById("status");
+
+try{
+const saved=JSON.parse(localStorage.getItem("littlePawPet"));
+if(saved && paths[saved.head] && colors[saved.fur]){
+state={head:saved.head,fur:saved.fur,ear:saved.ear||0,eye:saved.eye||0,pupil:saved.pupil||0,iris:saved.iris||0};
+nameInput.value=saved.name||"";
+}
+}catch(e){}
+
+function change(key,value){
+history.push({...state});
+state[key]=value;
+render();
+}
+
+function render(){
+document.getElementById("petHead").setAttribute("d",paths[state.head]);
+document.getElementById("innerEars").style.display="none"; document.getElementById("ears").innerHTML=earShapes[state.ear||0];
+document.getElementById("ears").setAttribute("fill",colors[state.fur]); document.querySelectorAll(".fur").forEach(el=>el.setAttribute("fill",colors[state.fur]));
+document.getElementById("eyeGroup").innerHTML=eyeArt(32,56,state.eye,state.pupil,irisColors[state.iris])+eyeArt(68,56,state.eye,state.pupil,irisColors[state.iris]);document.getElementById("headLabel").textContent=labels[category]+": "+options[category][state[keys[category]]];
+document.querySelectorAll(".swatch").forEach((el,i)=>el.classList.toggle("active",i===state.fur));
+document.querySelectorAll(".head").forEach((el,i)=>el.classList.toggle("active",i===state[keys[category]]));
+status.textContent="";
+}
+
+colors.forEach((color,i)=>{
+const b=document.createElement("button");
+b.className="swatch";
+b.style.background=color;
+b.setAttribute("aria-label",color);
+b.onclick=()=>change("fur",i);
+document.getElementById("colors").appendChild(b);
+});
+
+const earShapes=[
+'<path d="M12 48 Q3 9 14 8 L42 36 M88 48 Q97 9 86 8 L58 36Z"/>',
+'<ellipse cx="13" cy="48" rx="13" ry="25"/><ellipse cx="87" cy="48" rx="13" ry="25"/>',
+'<ellipse cx="31" cy="18" rx="10" ry="26"/><ellipse cx="69" cy="18" rx="10" ry="26"/>',
+'<circle cx="15" cy="28" r="15"/><circle cx="85" cy="28" r="15"/>',
+'<path d="M25 35 L0 20 Q0 45 25 49 M75 35 L100 20 Q100 45 75 49Z"/>',
+'<path d="M8 42 Q-5 5 18 2 Q40 6 35 33 M92 42 Q105 5 82 2 Q60 6 65 33Z"/>',
+'<path d="M10 40 Q-8 20 8 8 Q22 0 38 32 M90 40 Q108 20 92 8 Q78 0 62 32Z"/>',
+'<path d="M18 42 Q0 28 8 18 Q24 16 39 34 M82 42 Q100 28 92 18 Q76 16 61 34Z"/>',
+'<ellipse cx="22" cy="24" rx="8" ry="19"/><ellipse cx="78" cy="24" rx="8" ry="19"/>',
+'<path d="M8 44 Q-6 2 24 15 L38 35 M92 44 Q106 2 76 15 L62 35Z"/>',
+'<path d="M20 40 L2 2 L40 30 M80 40 L98 2 L60 30Z"/>',
+'<ellipse cx="10" cy="48" rx="9" ry="17"/><ellipse cx="90" cy="48" rx="9" ry="17"/>',
+'<path d="M10 45 Q-4 30 4 22 L36 34 M90 45 Q104 30 96 22 L64 34Z"/>',
+'<circle cx="23" cy="27" r="10"/><circle cx="77" cy="27" r="10"/>',
+'<path d="M20 39 Q4 0 24 5 L42 32 M80 39 Q96 0 76 5 L58 32Z"/>',
+''
+];
+const earNames=["Spitz","Hängend","Lang","Rund","Seitlich","Groß rund","Flauschig","Klein seitlich","Schmal","Gebogen","Fuchs","Kurz hängend","Breit","Klein rund","Aufrecht","Keine"];
+const eyeNames=["Oval","Rund","Groß","Mandelförmig","Schmal","Schläfrig","Fröhlich","Klein"];
+const pupilNames=["Rund","Oval","Schlitz","Herz","Stern"];
+const irisColors=["#a16ae5","#75452e","#241b19","#8a9b50","#34b96b","#35b9cf","#4079d9","#ed739d","#e9ad36","#b5b5b5","#d34c50","#6441a5"];
+const keys=["head","ear","eye","pupil","iris"];
+const labels=["Kopfform","Ohren","Augenform","Pupille","Augenfarbe"];
+const options=[names,earNames,eyeNames,pupilNames,irisColors];
+function eyeArt(x,y,shape,pupil,iris){
+const sizes=[[12,14],[13,13],[15,17],[15,10],[13,8],[13,9],[13,11],[9,10]];
+const [rx,ry]=sizes[shape]||sizes[0];
+let p=['<circle r="5"/>','<ellipse rx="4" ry="7"/>','<ellipse rx="2" ry="7"/>','<path d="M0 5 C-12 -3 -5 -10 0 -5 C5 -10 12 -3 0 5Z"/>','<path d="M0 -7 L2 -2 L7 -2 L3 1 L4 6 L0 3 L-4 6 L-3 1 L-7 -2 L-2 -2Z"/>'][pupil]||'<circle r="5"/>';
+return '<g transform="translate('+x+' '+y+')" stroke="none"><ellipse rx="'+rx+'" ry="'+ry+'" fill="white"/><ellipse rx="'+(rx*.83)+'" ry="'+(ry*.86)+'" fill="'+iris+'"/><ellipse cy="-2" rx="'+(rx*.77)+'" ry="'+(ry*.66)+'" fill="#211622"/><g fill="#09070d" transform="translate(0 1)">'+p+'</g><ellipse cy="'+(ry*.55)+'" rx="'+(rx*.55)+'" ry="'+(ry*.22)+'" fill="'+iris+'"/><circle cx="-4" cy="-5" r="3.5" fill="white"/><circle cx="4" cy="5" r="1.5" fill="white"/></g>';
+}
+function showCategory(c){category=c;document.querySelectorAll("#tabs button").forEach((b,i)=>b.classList.toggle("active",i===c));const grid=document.getElementById("heads");grid.innerHTML="";options[c].forEach((n,i)=>{const b=document.createElement("button");b.className="head";b.setAttribute("aria-label",n);let art=c===0?'<path d="'+paths[i]+'"/>':c===1?earShapes[i]||'<path d="M25 25 L75 75 M75 25 L25 75" fill="none"/>':eyeArt(50,50,c===2?i:state.eye,c===3?i:state.pupil,c===4?irisColors[i]:irisColors[state.iris]);b.innerHTML='<svg viewBox="'+(c<2?'-5 -10 110 115':'25 25 50 50')+'" fill="#f8e9ca" stroke="#503126" stroke-width="3">'+art+'</svg>';b.onclick=()=>change(keys[c],i);grid.appendChild(b)});render();}
+["Kopf","Ohren","Augen","Pupille","Farbe"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>showCategory(i);document.getElementById("tabs").appendChild(b)});
+function randomize(){
+history.push({...state});
+state.head=Math.floor(Math.random()*16);
+state.fur=Math.floor(Math.random()*35);state.ear=Math.floor(Math.random()*earShapes.length);state.eye=Math.floor(Math.random()*eyeNames.length);state.pupil=Math.floor(Math.random()*pupilNames.length);state.iris=Math.floor(Math.random()*irisColors.length);
+render();
+}
+
+function undo(){
+if(history.length){
+state=history.pop();
+render();
+}
+}
+
+function resetPet(){
+if(confirm("Charakter zurücksetzen?")){
+history.push({...state});
+state={head:0,fur:1,ear:0,eye:0,pupil:0,iris:0};
+render();
+}
+}
+
+function savePet(){
+if(!nameInput.value.trim()){
+status.textContent="Bitte gib deinem Pet einen Namen.";
+nameInput.focus();
+return;
+}
+try{
+localStorage.setItem("littlePawPet",JSON.stringify({...state,name:nameInput.value.trim()}));
+status.textContent="Dein Pet wurde gespeichert! ♡";
+}catch(e){
+status.textContent="Speichern ist in diesem Browser nicht verfügbar.";
+}
+}
+
+showCategory(0);
+</script>
+</body>
+</html>
