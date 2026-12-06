@@ -89,7 +89,7 @@ input{background:#fffdfa;border-color:#aaa49d;color:#494644}.dice{background:#e3
 .preview svg{filter:drop-shadow(0 2px 1px #77747030)}.preview:before{content:"";position:absolute;inset:10% 3% 6%;background:radial-gradient(ellipse,#fffdf7a0,transparent 72%);pointer-events:none}
 /* Pink interface, neutral room only */
 body{background:#f5d6e2;color:#593326}button{color:#593326}header,footer{background:#f8dce7;border-color:#d6a5b8}.palette{background:#edc1d3;border-color:#b98298;box-shadow:0 3px #c79bad;color:#593326}.editor{background:#fce8ef;border-color:#c58da5;box-shadow:inset 0 0 0 2px #fff4f8,0 3px #d6a5b8}input{border-color:#d6a5b8;color:#593326}.dice,.tabs button{background:#f4cddd;border-color:#bc859b;box-shadow:0 1px #d6a5b8}.tabs button.active{background:#eaa9c3}.action{border-color:#bc859b}.eye-section strong{background:#b98298}.head,.eye-tile{background:#fff5f8;border-color:#e4a5bf}.head.active,.eye-tile.active{background:#fff4c4;border-color:#e4b83e}
-</style>
+.preview .salonDecor{position:absolute;inset:0;width:100%;height:100%;max-height:none;z-index:0;filter:none;pointer-events:none;overflow:hidden}.preview #petPreview{position:relative;z-index:2}.preview .dryer{z-index:1;left:34%;top:1%;width:44%;height:24%;opacity:.72}.preview:before{z-index:1}.preview{overflow:hidden}</style>
 </head>
 <body>
 <header>
@@ -105,7 +105,7 @@ body{background:#f5d6e2;color:#593326}button{color:#593326}header,footer{backgro
 <div id="colors"></div>
 </section>
 
-<section class="preview"><div class="dryer" aria-hidden="true"></div>
+<section class="preview"><svg class="salonDecor" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#77736f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 258H300V340H0Z" fill="#d8d0c4" stroke="none"/><g stroke="#b8afa3" stroke-width="1.5"><path d="M0 280H300M0 310H300M40 258L0 340M110 258L95 340M190 258L205 340M260 258L300 340"/></g><rect x="14" y="24" width="72" height="112" rx="32" fill="#a29e99"/><rect x="21" y="31" width="58" height="98" rx="26" fill="#eeefed"/><path d="M32 65L56 41M32 83L69 46" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="211" y="45" width="84" height="9" rx="3" fill="#aaa49d"/><rect x="218" y="24" width="16" height="21" rx="4" fill="#d5d0ca"/><path d="M223 24V17H229V24" fill="#77736f"/><rect x="242" y="16" width="17" height="29" rx="5" fill="#f6f3ef"/><rect x="247" y="11" width="7" height="6" rx="2" fill="#77736f"/><rect x="267" y="29" width="20" height="16" rx="4" fill="#b9b5b0"/><rect x="215" y="99" width="80" height="8" rx="3" fill="#aaa49d"/><path d="M221 99V76Q231 69 241 76V99Z" fill="#e6e1dc"/><rect x="250" y="82" width="36" height="17" rx="4" fill="#c6c2bd"/><path d="M251 90H285" stroke="#f7f5ef"/><g transform="translate(255 241)"><path d="M0 0Q-25 -22 -21 -52Q0 -48 4 -14Q1 -48 17 -65Q29 -38 8 -8Q29 -35 40 -27Q37 -6 8 3" fill="#a5aca0"/><path d="M-15 0H25L19 34H-9Z" fill="#f3efea"/></g><g transform="translate(8 218)"><rect x="0" y="0" width="66" height="42" rx="13" fill="#9c9996"/><rect x="5" y="-35" width="56" height="44" rx="15" fill="#b6b2ae"/><path d="M33 42V65M13 65H53" stroke-width="6" stroke-linecap="round"/></g></g></svg><div class="dryer" aria-hidden="true"></div>
 <svg viewBox="0 0 200 300" id="petPreview">
 <ellipse cx="100" cy="278" rx="65" ry="12" fill="#a6a29d"/>
 <g id="petIdle" stroke="#503126" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
