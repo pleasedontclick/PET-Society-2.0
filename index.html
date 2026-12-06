@@ -165,7 +165,7 @@ const status=document.getElementById("status");
 try{
 const saved=JSON.parse(localStorage.getItem("littlePawPet"));
 if(saved && paths[saved.head] && colors[saved.fur]){
-state={head:saved.head,fur:saved.fur,ear:saved.ear||0,eye:saved.eye||0,pupil:saved.pupil||0,iris:saved.iris||0,brow:saved.brow||0,browColor:saved.browColor||0,nose:saved.nose||0,mouth:saved.mouth||0,extra:saved.extra||0,clothing:saved.clothing||0,noseColor:saved.noseColor||0,mouthColor:saved.mouthColor||0,reflex:saved.reflex||0};
+state={head:saved.head,fur:saved.fur,ear:saved.ear||0,eye:saved.eye||0,pupil:saved.pupil||0,iris:saved.iris||0,brow:saved.brow||0,browColor:saved.browColor||0,nose:saved.nose||0,mouth:saved.mouth||0,extra:saved.extra||0,clothing:saved.clothing||0,noseColor:saved.noseColor||0,mouthColor:Math.min(4,Math.max(0,Number(saved.mouthColor)||0)),reflex:saved.reflex||0};
 nameInput.value=saved.name||"";
 }
 }catch(e){}
@@ -229,7 +229,7 @@ function fitHorns(art,head){const [l,r,y,k]=hornAnchors[head]||hornAnchors[0];co
 const clothes=["#45b9f4","#ef91b5","#8fc77d","#f4ce65"];
 function tint(a,c){return a.replace(/fill="#(?:ff779b|d58a94|503126|efaa45|ffbf48|ed789a)"/g,'fill="'+c+'"');} function itemArt(c,i){return c===7?tint(noses[i],noseColors[state.noseColor]):c===8?tint(mouths[i],mouthColors[state.mouthColor]):c===9?extras[i]:'<path d="M35 30L15 40 8 60 25 67 32 53 30 88 70 88 68 53 75 67 92 60 85 40 65 30Q50 50 35 30Z" fill="'+clothes[i]+'"/>';}
 const extraNames=["Keine","Ziegenhörner","Steinbockhörner","Widderhörner","Kuhhörner","Kurze Schnurrhaare","Lange Schnurrhaare","Dezente Wimpern","Lange Wimpern","Runder Blush","Ovaler Blush","Streifenblush","Sommersprossen"];
-const noseColors=["#f7a9ce","#ff7b83","#c28bea","#fff0d9","#f6c99e","#b77f68","#d5d7da","#a7a9ad","#575b5c","#81d1f4","#78e0df","#c6e9a0","#ffe58a","#ffcb63","#ffb9a5"];const mouthColors=["#ffc0d9","#fa73ae","#ff496b","#ffbba5","#edb183","#a96c50","#925037","#a96c9d","#9b59bf","#c5b2ef","#82a4ed","#a0efd3","#ffe57a","#ffae45","#fffafa"];
+const noseColors=["#f7a9ce","#ff7b83","#c28bea","#fff0d9","#f6c99e","#b77f68","#d5d7da","#a7a9ad","#575b5c","#81d1f4","#78e0df","#c6e9a0","#ffe58a","#ffcb63","#ffb9a5"];const mouthColors=["#ffd0dc","#f5a3b9","#ef789b","#df507d","#bb3e65"];
 const noseNames=["Katze","Rund","Hund","Gecko","Gans","Küken","Keine","Herz","Oval","Knopf","Dreieck","Hund breit","Hase","Schwein","Nüstern","Sommersprossen"];const mouthNames=["Lächeln","Klein","Offen","Frech","Zunge","Ein Zahn","Zwei Zähne","Grinsen","Welle","W-Mund","Kuss","Küsschen","Gerade","Seitliche Zunge","Zunge heraus","V-Lächeln"];const clothingNames=["Blauer Hoodie","Rosa Hoodie","Grüner Hoodie","Gelber Hoodie"];
 const keys=["head","ear","eye","pupil","iris","brow","browColor","nose","mouth","extra","clothing"];
 const labels=["Kopfform","Ohren","Augenform","Pupille","Augenfarbe","Augenbrauen","Brauenfarbe","Nase & Schnabel","Mund","Extras","Kleidung"];
